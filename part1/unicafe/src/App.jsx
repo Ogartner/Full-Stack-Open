@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
 const Heading = ({title}) => {
-  console.log('title', title)
   return (
     <div>
       <h1>{title}</h1>
@@ -10,14 +9,12 @@ const Heading = ({title}) => {
 }
 
 const Button = ({onClick, text}) => {
-  console.log('Button', onClick, text)
   return (
       <button onClick={onClick}>{text}</button>
   )
 }
 
 const Statistics = ({ good, bad, neutral }) => {
-  console.log('Statistics:', good, bad, neutral)
   const all = good + bad + neutral
   if (all === 0) return <p>No feedback given</p>
 
@@ -39,8 +36,6 @@ const Statistics = ({ good, bad, neutral }) => {
 }
 
 const StatisticLine = ({text, value}) => {
-  console.log('StatisticsLine:', text, value)
-
   return (
     <tr>
       <td>{text}:</td>

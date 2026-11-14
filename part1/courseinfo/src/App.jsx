@@ -1,5 +1,4 @@
 const Header = (props) => {
-  console.log(props)
   return (
     <div>
       <h1>
@@ -10,7 +9,6 @@ const Header = (props) => {
 }
 
 const Part = (props) => {
-  console.log(props)
   return (
     <p>
       {props.name} {props.exercises}
@@ -19,7 +17,6 @@ const Part = (props) => {
 }
 
 const Content = (props) => {
-  console.log(props)
   return (
     <div>
       <Part name={props.course.parts[0].name} exercises={props.course.parts[0].exercises} />
@@ -30,7 +27,6 @@ const Content = (props) => {
 }
 
 const Total = (props) => {
-  console.log(props)
   return (
     <div>
       <p>
