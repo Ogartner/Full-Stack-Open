@@ -1,6 +1,11 @@
 const FilterInput = ({ name, onChange }) => (
   <div>
-    <input value={name} onChange={onChange} />
+    <input
+      className="border-2 rounded-2xl p-3"
+      placeholder="Search Person"
+      value={name}
+      onChange={onChange}
+    />
   </div>
 );
 
