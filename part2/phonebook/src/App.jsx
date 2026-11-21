@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import Header from "./components/Header";
 import Form from "./components/Form";
 import Persons from "./components/Persons";
 import FilterInput from "./components/FilterInput";
+import personsService from "./services/persons";
 
 function App() {
   const [newName, setNewName] = useState("");
@@ -12,10 +12,8 @@ function App() {
   const [newFilter, setNewFilter] = useState("");
 
   useEffect(() => {
-    console.log("effect");
-    axios.get("http://localhost:3001/persons").then((response) => {
-      console.log("promise fulfilled");
-      setPersons(response.data);
+    personsService.getAll().then((initialPersons) => {
+      setPersons(initialPersons);
     });
   }, []);
 
@@ -33,17 +31,50 @@ function App() {
 
   const addPerson = (event) => {
     event.preventDefault();
-    if (persons.some((person) => person.name === newName))
-      return alert(`${newName} is already in the phonebook`);
 
     const newPerson = {
-      id: crypto.randomUUID(),
       name: newName,
       number: newNumber,
     };
-    setPersons([...persons, newPerson]);
-    setNewName("");
-    setNewNumber("");
+
+    const existingPerson = persons.find((person) => person.name === newName);
+    if (existingPerson) {
+      if (
+        window.confirm(
+          `${newName} is already added to phonebook, replace the old number with a new one?`,
+        )
+      ) {
+        personsService
+          .update(existingPerson.id, { ...existingPerson, number: newNumber })
+          .then((updatedPerson) => {
+            setPersons(
+              persons.map((person) =>
+                person.id !== existingPerson.id ? person : updatedPerson,
+              ),
+            );
+            setNewName("");
+            setNewNumber("");
+          });
+      }
+    } else {
+      personsService.create(newPerson).then((returnedPerson) => {
+        setPersons([...persons, returnedPerson]);
+        setNewName("");
+        setNewNumber("");
+      });
+    }
+  };
+
+  const handleDelete = (person) => {
+    if (window.confirm(`Delete: ${person.name}?`)) {
+      personsService
+        .terminate(person.id)
+        .then(() =>
+          setPersons(
+            persons.filter((currentPerson) => currentPerson.id !== person.id),
+          ),
+        );
+    }
   };
 
   const personsToShow = persons.filter((person) =>
@@ -63,7 +94,7 @@ function App() {
         onNumberChange={handleNumbering}
       />
       <Header title="Numbers" />
-      <Persons persons={personsToShow} />
+      <Persons persons={personsToShow} handleDelete={handleDelete} />
     </>
   );
 }
