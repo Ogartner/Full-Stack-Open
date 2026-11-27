@@ -8,6 +8,6 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-  "name": "Odo Hatelace",
+  "name": "Odo Hatele",
   "number": "080-654321"
 }
