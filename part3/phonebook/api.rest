@@ -1,10 +1,10 @@
-DELETE http://localhost:3001/api/persons/1
+DELETE https://phonebook-h35x.onrender.com/api/persons/1
 
 ###
-GET http://localhost:3001/api/persons
+GET https://phonebook-h35x.onrender.com/api/persons
 
 ###
-POST http://localhost:3001/api/persons
+POST https://phonebook-h35x.onrender.com/api/persons
 Content-Type: application/json
 
 {
